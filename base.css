@@ -3,8 +3,11 @@ html{scroll-behavior:smooth;height:100%}
 body{font:400 17px/1.75 "Kantumruy Pro","Khmer OS",sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}h1,h2,h3{font-weight:700;text-wrap:balance}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.ph{position:relative;aspect-ratio:1016/2145;background:url(img/phone.png?v=3) center/100% 100%}
-.ph .scr{position:absolute;left:4.232%;top:10.270%;width:91.535%;height:77.082%}
+/* iPhone 18 Pro Max · iOS 27: _cv_work/phone18.py */
+.ph{position:relative;aspect-ratio:948/1973}
+.ph::before{content:"";position:absolute;left:3.596%;top:1.541%;width:92.807%;height:96.918%;border-radius:14.1%/6.49%;background:linear-gradient(#0006,#0006),var(--c,none) center/cover #000;clip-path:inset(0 round 14.1%/6.49%)}
+.ph::after{content:"";position:absolute;inset:0;background:url(img/phone18.png) center/100% 100%;pointer-events:none}
+.ph .scr{position:absolute;left:3.596%;top:10.361%;width:92.807%;height:79.298%}
 .scr{overflow:hidden;background:#000}
 .tv{aspect-ratio:16/9;border-radius:18px;position:relative;box-shadow:0 0 0 10px #08090b,0 0 0 11px #55575d}
 .scr video,.scr img{display:block;width:100%;height:100%;object-fit:cover}

@@ -42,13 +42,13 @@ const PH=t=>t.split(' ').map(s=>`<span class="p">${s}</span>`).join(' ');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" fill="currentColor"/></svg>';
 const cover=w=>w.url?`<a class="cv" href="${w.url}" target="_blank" rel="noopener" aria-label="មើលលើ Facebook៖ ${w.t}"><img src="img/${w.id}.jpg" alt=""><span class="fb">មើលលើ Facebook ↗</span></a>`:`<button type="button" class="cv" data-id="${w.id}" aria-label="ចាក់៖ ${w.t}"><img src="img/${w.id}.jpg" alt=""><span class="pl">${PLAY}</span></button>`;
 // វីដេអូឈរនៅក្នុង iPhone វីដេអូដេកនៅក្នុងអេក្រង់ធំទូលាយ
-const screen=w=>w.wide?`<div class="tv scr">${cover(w)}</div>`:`<div class="ph"><div class="scr">${cover(w)}</div></div>`;
+const screen=w=>w.wide?`<div class="tv scr">${cover(w)}</div>`:`<div class="ph" style="--c:url(img/blur/${w.id}.jpg)"><div class="scr">${cover(w)}</div></div>`;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button.cv');if(!b)return;
   const v=document.createElement('video'),box=b.parentElement;
   v.src=`video/${b.dataset.id}.mp4`;v.poster=`img/${b.dataset.id}.jpg`;v.controls=true;v.playsInline=true;
   v.addEventListener('error',()=>{const p=document.createElement('p');p.className='err';p.textContent='ចាក់វីដេអូនេះមិនបាន។ សូមសាកបើកទំព័រម្ដងទៀត។';box.append(p)});
-  b.replaceWith(v);v.focus();v.play().catch(()=>{});
+  b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{});
 });
 document.addEventListener('play',e=>{
   if(e.target.closest('.scr')&&!e.target.muted||e.target.controls)
