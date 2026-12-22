@@ -24,7 +24,9 @@ const CATS=[
   {id:'nh26',t:'បិទវើនៀ ឆាបធ្មេញ អស់ប៉ុណ្ណា?',d:'1:36',bg:'#123f73',fg:'#fff'}]},
  {id:'ptr',name:'FromZero × PTR',by:'FromZero × PTR · CL Media Network',did:'កាត់តសម្ភាសន៍ អក្សរ ក្រាហ្វិក កែពណ៌',page:'https://www.facebook.com/Puthearunhealthy/reels/',v:[
   {id:'ptr03',t:'ជ្រើសរើសដៃគូរកស៊ី ត្រូវមើលអ្វីខ្លះ?',d:'10K~views',url:'https://www.facebook.com/reel/1007252132331003'}]},
- {id:'uw',name:'uWonder',by:'uWonder',did:'ស្រាវជ្រាវ ស្គ្រីប ថត កាត់ត Thumbnail',page:'https://www.tiktok.com/@uwonderkh',v:[
+ {id:'uw',name:'uWonder',by:'uWonder',did:'ស្រាវជ្រាវ ស្គ្រីប ថត កាត់ត Thumbnail',page:'https://www.facebook.com/profile.php?id=61581501269263',page2:'https://www.tiktok.com/@uwonderkh',v:[
+  {id:'ep22',t:'ហេតុអ្វីថៃថាប្រាសាទខ្មែរ ជារបស់ខ្លួន?',d:'1.4M~views',url:'https://www.facebook.com/reel/789498480765836'},
+  {id:'ep16',t:'សត្វផឹកទឹក យ៉ាងម៉េច?',d:'1M~views',url:'https://www.facebook.com/reel/33727292820203154'},
   {id:'ep120',t:'DNA~នីអាន់ឌើថល នៅក្នុងខ្លួនយើង?',d:'4:38',bg:'#3b2417',fg:'#fff'},
   {id:'ep123',t:'ហេតុអ្វីឃើញគេហូបម្ជូរ យើងហៀរទឹកមាត់?',d:'1:40',bg:'#f2b632',fg:'#241600'},
   {id:'ep124',t:'ហេតុអ្វីយើងឃើញតែ រឿងដដែលៗ?',d:'3:16'},

@@ -41,7 +41,8 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .tabs button:hover{border-color:#fff}
 .tabs button[aria-pressed=true]{background:#ff6a13;border-color:#ff6a13;color:#160800}
 .tabs span{font-size:14px;opacity:.75}
-.more{display:inline-block;margin-top:22px;color:#fff;font-weight:600;border-bottom:2px solid #ff6a13;padding-block:6px}
+.mores{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:22px}
+.more{color:#fff;font-weight:600;border-bottom:2px solid #ff6a13;padding-block:6px}
 .box{max-width:1320px;margin:auto;padding:clamp(28px,4vh,44px) max(5vw,18px) clamp(48px,7vh,80px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
 .info{grid-area:1/1}.show{grid-area:1/2}.side{grid-area:1/3}
 .show{--h:clamp(460px,calc(100svh - 270px),780px);display:grid;place-items:center;height:var(--h)}
@@ -62,10 +63,14 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .end{background:#ff6a13;color:#160800;padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .end div{max-width:1192px;margin:auto}
 .end h2{color:#160800;font-size:clamp(28px,3.6vw,46px);line-height:1.45}
-.end .tel{display:inline-block;font:400 clamp(50px,7.6vw,104px)/1.2 Anton,sans-serif;margin-right:.35em}
+.tels{display:flex;flex-wrap:wrap;gap:4px clamp(48px,6vw,88px);margin-top:10px}
+.end .tel{font:400 clamp(38px,4.4vw,60px)/1.3 Anton,sans-serif;letter-spacing:.01em}
+.tg{display:flex;width:fit-content;margin-top:20px;background:#160800;color:#fff}.tg svg{width:24px;height:24px}
+.tel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-weight:600}
 .links a{border-bottom:2px solid;padding-block:8px}
-.end small{display:block;margin-top:30px;font-size:14px}
+.end .tel small{display:inline;margin:0 0 0 .15em;font:600 clamp(17px,1.6vw,21px)/1 "Kantumruy Pro",sans-serif;letter-spacing:0;white-space:nowrap}
+.end div>small{display:block;margin-top:30px;font-size:14px}
 @media(max-width:1240px){.cats{display:block}.cats h2{font-size:24px;margin-bottom:8px}.cats h2.own{margin-top:12px}.show{--h:clamp(460px,calc(100svh - 370px),780px)}}
 @media(max-width:900px){
  .wall{width:1040px}
@@ -88,18 +93,19 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
  <div class="cats" id="cats"><h2>ការងារតាម client</h2><div class="tabs" id="t-client"></div><h2 class="own">របស់ខ្ញុំ</h2><div class="tabs" id="t-own"></div></div>
  <div class="box"><div class="show" id="show"></div>
  <div class="info"><p class="who" id="who"></p><h2 id="tt"></h2><p id="did"></p></div>
- <div class="side"><div class="pick" id="pick"></div><a class="more" id="more" target="_blank" rel="noopener"></a></div></div>
+ <div class="side"><div class="pick" id="pick"></div><div class="mores" id="more"></div></div></div>
 </section>
 <section class="nums" aria-label="លទ្ធផល">
  <div><b>1.2M</b><span>views លើ reel ខ្លាំងបំផុតរបស់ client</span></div>
- <div><b>837K</b><span>views លើវីដេអូ TikTok uWonder ខ្លាំងបំផុត</span></div>
+ <div><b>1.4M</b><span>views លើវីដេអូ uWonder ខ្លាំងបំផុត</span></div>
  <div><b>665K</b><span>likes លើ TikTok uWonder</span></div>
 </section></main>
 <footer class="end" id="contact"><div><h2><span class="p">ចង់ធ្វើវីដេអូ</span><span class="p">ដែលមានគុណភាពមែនទេ?</span></h2>
- <a class="tel" href="tel:+85561740704">061 740 704</a><a class="tel" href="tel:+85510470300">010 470 300</a>
- <p class="links"><a href="mailto:cheakongyou2018@gmail.com">cheakongyou2018@gmail.com</a><a href="https://www.tiktok.com/@uwonderkh" target="_blank" rel="noopener">TikTok uWonder</a></p>
+ <p class="tels"><a class="tel" href="https://t.me/KungYuu" target="_blank" rel="noopener" aria-label="Telegram 061 740 704 (Cellcard)">061 740 704 <small>(Cellcard)</small></a><a class="tel" href="https://t.me/KungYuu" target="_blank" rel="noopener" aria-label="Telegram 010 470 300 (Smart)">010 470 300 <small>(Smart)</small></a></p>
+ <a class="btn tg" href="https://t.me/KungYuu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.4c.4-.4-.1-.6-.6-.2L6.200 13.200l-4.800-1.500c-1-.3-1-1 .2-1.500L20.500 3c.9-.3 1.600.2 1.400 1.300z" fill="currentColor"/></svg>ពិភាក្សាការងារតាម Telegram</a>
+ <p class="links"><a href="mailto:cheakongyou2018@gmail.com">cheakongyou2018@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61581501269263" target="_blank" rel="noopener">Facebook uWonder</a><a href="https://www.tiktok.com/@uwonderkh" target="_blank" rel="noopener">TikTok uWonder</a></p>
  <small>លេខ uWonder គិតត្រឹមថ្ងៃទី 22 ធ្នូ 2026។ លេខ reel របស់ client គិតត្រឹមថ្ងៃទី 21 វិច្ឆិកា 2026។</small></div></footer>
-<script src="works.js"></script>
+<script src="works.js?v=3"></script>
 <script>
 {
 const W=n=>`img/wall/${n}.jpg`,M=n=>`img/${n}.jpg`;
@@ -117,7 +123,7 @@ const set=id=>{const w=cat.v.find(x=>x.id===id);
 const open=id=>{cat=CATS.find(c=>c.id===id);
  $('pick').className=cat.v[0].wide?'pick w':'pick';$('pick').hidden=cat.v.length<2;$('pick').style.setProperty('--n',cat.v.length>6?4:cat.v.length>4?3:2);
  $('pick').innerHTML=cat.v.map(w=>`<button type="button" id="pick-${w.id}" data-w="${w.id}" aria-label="${w.t}"><img src="img/${w.id}.jpg" alt=""></button>`).join('');
- $('more').hidden=!cat.page;if(cat.page){$('more').href=cat.page;$('more').textContent=`មើលបន្ថែមលើ ${cat.page.includes('tiktok')?'TikTok':'Facebook'} ↗`}
+ $('more').innerHTML=[cat.page,cat.page2].filter(Boolean).map((u,i)=>`<a class="more" href="${u}" target="_blank" rel="noopener">${i?'':'មើលបន្ថែមលើ '}${u.includes('tiktok')?'TikTok':'Facebook'} ↗</a>`).join('')
  for(const b of $('cats').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===id);
  set(cat.v[0].id)};
 // ឲ្យ iPhone មកចំកណ្ដាលអេក្រង់ជានិច្ច
