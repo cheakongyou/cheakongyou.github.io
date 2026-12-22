@@ -30,7 +30,7 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 28px;border-radius:99px;background:#f9b71e;color:#1b1512;font-weight:700;font-size:18px}
 .btn svg{width:18px;height:18px}
 
-.stage{position:relative;overflow:hidden;isolation:isolate}
+.stage{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
 .amb{position:absolute;inset:-80px;z-index:-1;background-size:cover;background-position:center;filter:blur(60px) saturate(1.3);opacity:.75}
 .amb::after{content:"";position:absolute;inset:0;background:linear-gradient(#08080a 6%,#08080a55 40%,#08080a 96%)}
 .cats{max-width:1320px;margin:auto;padding:clamp(48px,7vh,80px) max(5vw,18px) 0}
@@ -57,7 +57,7 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .pick button:hover{opacity:1;transform:translateY(-4px)}
 .pick img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
 .pick.many{max-height:var(--ph);overflow-y:auto;padding:7px;margin:-7px;scrollbar-color:#f9b71e #ffffff1f;scrollbar-width:thin}
-.side{--ph:clamp(446px,calc(100svh - 284px),766px)}
+.side{--ph:clamp(380px,calc(100svh - 350px),700px)}
 .pick button{position:relative}.pick i{position:absolute;left:0;right:0;bottom:0;padding:18px 7px 5px;background:linear-gradient(#0000,#000000d9);color:#fff;font:700 14px/1.2 "Kantumruy Pro",sans-serif;text-align:left}
 #all{display:none}
 .pick.w{grid-template-columns:minmax(0,220px)}.pick.w img{aspect-ratio:16/9}
@@ -128,15 +128,15 @@ const set=id=>{const w=cat.v.find(x=>x.id===id);
  $('amb').style.backgroundImage=`url(img/${w.id}.jpg)`;
  for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.w===id)};
 const open=id=>{cat=CATS.find(c=>c.id===id);
- $('pick').className='pick'+(cat.v[0].wide?' w':cat.v.length>12?' many':'');$('all').hidden=cat.v.length<13;$('all').textContent=`បង្ហាញ ${cat.v.length-12} វីដេអូទៀត`;$('pick').scrollTop=0;$('pick').hidden=cat.v.length<2;$('pick').style.setProperty('--n',cat.v.length>6?4:cat.v.length>4?3:2);
+ $('pick').className='pick'+(cat.v[0].wide?' w':cat.v.length>8?' many':'');$('all').hidden=cat.v.length<13;$('all').textContent=`បង្ហាញ ${cat.v.length-12} វីដេអូទៀត`;$('pick').scrollTop=0;$('pick').hidden=cat.v.length<2;$('pick').style.setProperty('--n',cat.v.length>6?4:cat.v.length>4?3:2);
  $('pick').innerHTML=cat.v.map(w=>`<button type="button" id="pick-${w.id}" data-w="${w.id}" aria-label="${w.t}"><img src="img/${w.id}.jpg" alt="" loading="lazy">${w.d.includes('views')?`<i>${w.d.split('\u00a0')[0]}</i>`:''}</button>`).join('');
  $('more').innerHTML=[cat.page,cat.page2].filter(Boolean).map((u,i)=>`<a class="more" href="${u}" target="_blank" rel="noopener">${i?'':'មើលបន្ថែមលើ '}${u.includes('tiktok')?'TikTok':'Facebook'} ↗</a>`).join('')
  for(const b of $('cats').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===id);
  set(cat.v[0].id)};
 // ឲ្យ iPhone មកចំកណ្ដាលអេក្រង់ជានិច្ច
-const center=()=>{const s=$('work');(s.offsetHeight<=innerHeight+8?s:$('show')).scrollIntoView({block:'center'})};
+const center=()=>{const s=$('work');const r=(s.offsetHeight<=innerHeight+8?s:$('show')).getBoundingClientRect();s.scrollTop=0;scrollTo({top:scrollY+r.top+r.height/2-innerHeight/2})};
 // player របស់ Facebook រុញទំព័រពេលចុចចាក់ → ដាក់ iPhone មកកណ្ដាលវិញ
-let done;addEventListener('scroll',()=>{const f=document.activeElement;if(f&&f!==done&&f.closest('.fbv')){done=f;setTimeout(center,420)}},{passive:true});
+let was;setInterval(()=>{const f=document.activeElement;if(f!==was){was=f;if(f?.closest('.fbv'))setTimeout(center,450)}},150);
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open(b.dataset.c);center()}});
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.w);$('show').querySelector('button.cv')?.click();center()});
 $('all').onclick=()=>{$('pick').classList.add('open');$('all').hidden=true};
