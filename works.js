@@ -42,15 +42,30 @@ const PH=t=>t.split(' ').map(s=>`<span class="p">${s}</span>`).join(' ');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" fill="currentColor"/></svg>';
 const cover=w=>w.url?`<a class="cv" href="${w.url}" target="_blank" rel="noopener" aria-label="មើលលើ Facebook៖ ${w.t}"><img src="img/${w.id}.jpg" alt=""><span class="fb">មើលលើ Facebook ↗</span></a>`:`<button type="button" class="cv" data-id="${w.id}" aria-label="ចាក់៖ ${w.t}"><img src="img/${w.id}.jpg" alt=""><span class="pl">${PLAY}</span></button>`;
 // វីដេអូឈរនៅក្នុង iPhone វីដេអូដេកនៅក្នុងអេក្រង់ធំទូលាយ
-const screen=w=>w.wide?`<div class="tv scr">${cover(w)}</div>`:`<div class="ph" style="--c:url(img/blur/${w.id}.jpg)"><div class="scr">${cover(w)}</div></div>`;
+const screen=w=>w.wide?`<div class="tvw"><div class="tv scr">${cover(w)}</div></div>`:`<div class="ph" style="--c:url(img/blur/${w.id}.jpg)"><div class="scr">${cover(w)}</div></div>`;
+// របារចាក់ផ្ទាល់ខ្លួន នៅក្រោមវីដេអូ មិនបាំងរូបភាពទេ · ចុចលើវីដេអូ = ផ្អាក ឬចាក់បន្ត
+const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+const I={play:ico('M7 4l14 8-14 8z'),pause:ico('M6 4h4.500v16H6zM13.500 4H18v16h-4.500z'),
+  on:ico('M3 9v6h4l6 5V4L7 9zM15.500 8a5 5 0 0 1 0 8zM15.500 3.500v2.200a6.800 6.800 0 0 1 0 12.600v2.200a9 9 0 0 0 0-17z'),off:ico('M3 9v6h4l6 5V4L7 9zM22 9.400L20.600 8 18.500 10.100 16.400 8 15 9.400l2.100 2.100L15 13.600l1.400 1.400 2.100-2.100 2.100 2.100 1.400-1.400-2.100-2.100z'),
+  full:ico('M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z')};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button.cv');if(!b)return;
-  const v=document.createElement('video'),box=b.parentElement;
-  v.src=`video/${b.dataset.id}.mp4`;v.poster=`img/${b.dataset.id}.jpg`;v.controls=true;v.playsInline=true;
+  const v=document.createElement('video'),box=b.parentElement,bar=document.createElement('div');
+  v.src=`video/${b.dataset.id}.mp4`;v.poster=`img/${b.dataset.id}.jpg`;v.className='on';v.playsInline=true;
+  bar.className='bar';
+  bar.innerHTML=`<button type="button" class="pp"></button><input type="range" min="0" max="1000" value="0" aria-label="ទីតាំងវីដេអូ"><button type="button" class="mu"></button><button type="button" class="fu" aria-label="ពេញអេក្រង់">${I.full}</button>`;
+  const [pp,sk,mu,fu]=bar.children;
+  const toggle=()=>v.paused?v.play().catch(()=>{}):v.pause();
+  const state=()=>{pp.innerHTML=v.paused?I.play:I.pause;pp.setAttribute('aria-label',v.paused?'ចាក់':'ផ្អាក');mu.innerHTML=v.muted?I.off:I.on;mu.setAttribute('aria-label',v.muted?'បើកសំឡេង':'បិទសំឡេង')};
+  const time=()=>{const f=v.duration?v.currentTime/v.duration:0;sk.value=f*1000;sk.style.setProperty('--f',f*100+'%')};
+  let raf;const tick=()=>{time();if(!v.paused&&v.isConnected)raf=requestAnimationFrame(tick)};
+  v.onclick=pp.onclick=toggle;mu.onclick=()=>{v.muted=!v.muted};
+  sk.oninput=()=>{if(v.duration){v.currentTime=sk.value/1000*v.duration;sk.style.setProperty('--f',sk.value/10+'%')}};
+  fu.onclick=()=>v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen?.();
+  v.onplay=()=>{state();cancelAnimationFrame(raf);tick()};v.onpause=v.onvolumechange=state;v.onseeked=time;
   v.addEventListener('error',()=>{const p=document.createElement('p');p.className='err';p.textContent='ចាក់វីដេអូនេះមិនបាន។ សូមសាកបើកទំព័រម្ដងទៀត។';box.append(p)});
-  b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{});
+  state();b.replaceWith(v);box.parentElement.append(bar);pp.focus({preventScroll:true});v.play().catch(()=>{});
 });
 document.addEventListener('play',e=>{
-  if(e.target.closest('.scr')&&!e.target.muted||e.target.controls)
-    for(const v of document.querySelectorAll('.scr video[controls]'))if(v!==e.target)v.pause();
+  if(e.target.matches('video.on'))for(const v of document.querySelectorAll('video.on'))if(v!==e.target)v.pause();
 },true);
