@@ -42,18 +42,19 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .tabs button[aria-pressed=true]{background:#ff6a13;border-color:#ff6a13;color:#160800}
 .tabs span{font-size:14px;opacity:.75}
 .more{display:inline-block;margin-top:22px;color:#fff;font-weight:600;border-bottom:2px solid #ff6a13;padding-block:6px}
-.box{max-width:1320px;margin:auto;padding:clamp(28px,4vh,44px) max(5vw,18px) clamp(48px,7vh,80px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:center}
-.show{--h:clamp(520px,calc(100vh - 270px),780px);display:grid;place-items:center;height:var(--h)}
+.box{max-width:1320px;margin:auto;padding:clamp(28px,4vh,44px) max(5vw,18px) clamp(48px,7vh,80px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.info{grid-area:1/1}.show{grid-area:1/2}.side{grid-area:1/3}
+.show{--h:clamp(460px,calc(100svh - 270px),780px);display:grid;place-items:center;height:var(--h)}
 .show .ph{height:var(--h)}
-.show .tv{width:100%}
+.show .tv{width:clamp(440px,43vw,560px)}
 .who{color:#ff9a57;font-weight:600}
-.info h2{font-size:clamp(30px,4vw,54px);line-height:1.4;margin:6px 0 10px}
-.pick{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px;margin-top:34px}
+.info h2{font-size:clamp(28px,3vw,42px);line-height:1.4;margin:6px 0 10px}
+.pick{display:grid;grid-template-columns:repeat(var(--n),minmax(0,118px));gap:12px}
 .pick button{padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .2s,transform .2s}
 .pick button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #08080a,0 0 0 6px #ff6a13}
 .pick button:hover{opacity:1;transform:translateY(-4px)}
 .pick img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-.pick.w{grid-template-columns:repeat(3,minmax(0,1fr))}.pick.w img{aspect-ratio:16/9}
+.pick.w{grid-template-columns:minmax(0,220px)}.pick.w img{aspect-ratio:16/9}
 
 .nums{max-width:1320px;margin:auto;padding:30px max(5vw,18px) clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .nums b{display:block;font:400 clamp(54px,11vw,158px)/1.05 Anton,sans-serif;color:#fff}
@@ -65,11 +66,11 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-weight:600}
 .links a{border-bottom:2px solid;padding-block:8px}
 .end small{display:block;margin-top:30px;font-size:14px}
-@media(max-width:1240px){.cats{display:block}.cats h2.own{margin-top:18px}}
+@media(max-width:1240px){.cats{display:block}.cats h2{font-size:24px;margin-bottom:8px}.cats h2.own{margin-top:12px}.show{--h:clamp(460px,calc(100svh - 370px),780px)}}
 @media(max-width:900px){
  .wall{width:1040px}
- .box{grid-template-columns:minmax(0,1fr)}
- .show{--h:min(640px,172vw)}.show:has(.tv){height:auto;padding:12px}
+ .box{grid-template-columns:minmax(0,1fr)}.info,.show,.side{grid-area:auto}.show .tv{width:100%}
+ .show{--h:min(640px,172vw,calc(100svh - 90px))}.show:has(.tv){height:auto;padding:12px}
  .cats{display:block}.cats h2.own{margin-top:18px;font-size:22px}
  .tabs{gap:8px}
  .pick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pick.w{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -86,17 +87,18 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 <section class="stage" id="work"><div class="amb" id="amb"></div>
  <div class="cats" id="cats"><h2>ការងារតាម client</h2><div class="tabs" id="t-client"></div><h2 class="own">របស់ខ្ញុំ</h2><div class="tabs" id="t-own"></div></div>
  <div class="box"><div class="show" id="show"></div>
- <div class="info"><p class="who" id="who"></p><h2 id="tt"></h2><p id="did"></p><div class="pick" id="pick"></div><a class="more" id="more" target="_blank" rel="noopener"></a></div></div>
+ <div class="info"><p class="who" id="who"></p><h2 id="tt"></h2><p id="did"></p></div>
+ <div class="side"><div class="pick" id="pick"></div><a class="more" id="more" target="_blank" rel="noopener"></a></div></div>
 </section>
 <section class="nums" aria-label="លទ្ធផល">
  <div><b>1.2M</b><span>views លើ reel ខ្លាំងបំផុតរបស់ client</span></div>
- <div><b>330K</b><span>views លើវីដេអូ uWonder ខ្លាំងបំផុត</span></div>
- <div><b>602K</b><span>likes លើ TikTok uWonder</span></div>
+ <div><b>837K</b><span>views លើវីដេអូ TikTok uWonder ខ្លាំងបំផុត</span></div>
+ <div><b>665K</b><span>likes លើ TikTok uWonder</span></div>
 </section></main>
 <footer class="end" id="contact"><div><h2><span class="p">ចង់ធ្វើវីដេអូ</span><span class="p">ដែលមានគុណភាពមែនទេ?</span></h2>
  <a class="tel" href="tel:+85561740704">061 740 704</a><a class="tel" href="tel:+85510470300">010 470 300</a>
  <p class="links"><a href="mailto:cheakongyou2018@gmail.com">cheakongyou2018@gmail.com</a><a href="https://www.tiktok.com/@uwonderkh" target="_blank" rel="noopener">TikTok uWonder</a></p>
- <small>ចំនួន views និង likes គិតត្រឹមថ្ងៃទី 21 វិច្ឆិកា 2026។</small></div></footer>
+ <small>លេខ uWonder គិតត្រឹមថ្ងៃទី 22 ធ្នូ 2026។ លេខ reel របស់ client គិតត្រឹមថ្ងៃទី 21 វិច្ឆិកា 2026។</small></div></footer>
 <script src="works.js"></script>
 <script>
 {
@@ -113,13 +115,16 @@ const set=id=>{const w=cat.v.find(x=>x.id===id);
  $('amb').style.backgroundImage=`url(img/${w.id}.jpg)`;
  for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.w===id)};
 const open=id=>{cat=CATS.find(c=>c.id===id);
- $('pick').className=cat.v[0].wide?'pick w':'pick';$('pick').hidden=cat.v.length<2;$('pick').style.setProperty('--n',cat.v.length>5?7:5);
+ $('pick').className=cat.v[0].wide?'pick w':'pick';$('pick').hidden=cat.v.length<2;$('pick').style.setProperty('--n',cat.v.length>6?4:cat.v.length>4?3:2);
  $('pick').innerHTML=cat.v.map(w=>`<button type="button" id="pick-${w.id}" data-w="${w.id}" aria-label="${w.t}"><img src="img/${w.id}.jpg" alt=""></button>`).join('');
  $('more').hidden=!cat.page;if(cat.page){$('more').href=cat.page;$('more').textContent=`មើលបន្ថែមលើ ${cat.page.includes('tiktok')?'TikTok':'Facebook'} ↗`}
  for(const b of $('cats').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===id);
  set(cat.v[0].id)};
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.c)});
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.w);$('show').querySelector('button.cv')?.click()});
+// ឲ្យ iPhone មកចំកណ្ដាលអេក្រង់ជានិច្ច
+const center=()=>{const s=$('work');(s.offsetHeight<=innerHeight+8?s:$('show')).scrollIntoView({block:'center'})};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open(b.dataset.c);center()}});
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.w);center();$('show').querySelector('button.cv')?.click()});
 open('kk');
+addEventListener('load',()=>setTimeout(()=>{for(const c of CATS)for(const w of c.v)new Image().src=`img/${w.id}.jpg`},800));
 }
 </script></body></html>
