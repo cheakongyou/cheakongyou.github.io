@@ -5,7 +5,7 @@ a{color:inherit;text-decoration:none}h1,h2,h3{font-weight:700;text-wrap:balance}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 /* iPhone 18 Pro Max · iOS 27: _cv_work/phone18.py */
 .ph{position:relative;aspect-ratio:948/1973}
-.ph::before{content:"";position:absolute;left:3.596%;top:1.541%;width:92.807%;height:96.918%;border-radius:14.1%/6.49%;background:linear-gradient(#0006 50%,#000000d1 50%),var(--c,none) center/cover #000;clip-path:inset(0 round 14.1%/6.49%)}
+.ph::before{content:"";position:absolute;left:3.596%;top:1.541%;width:92.807%;height:96.918%;border-radius:14.1%/6.49%;background:linear-gradient(#000000d1,#000000d1),var(--c,none) center/cover #000;clip-path:inset(0 round 14.1%/6.49%)}
 .ph::after{content:"";position:absolute;inset:0;background:url(img/phone18.png?v=2) center/100% 100%;pointer-events:none}
 .ph .scr{position:absolute;left:3.596%;top:10.361%;width:92.807%;height:79.298%}
 .scr{overflow:hidden;background:#000}
@@ -32,3 +32,5 @@ a{color:inherit;text-decoration:none}h1,h2,h3{font-weight:700;text-wrap:balance}
 .err{position:absolute;inset:auto 0 0;padding:12px;background:#7a1f12;color:#fff;font-size:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .fb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:99px;background:#fff;color:#111;font-weight:700;font-size:16px}
+
+.scr .under{filter:blur(14px);transform:scale(1.1)}.fbv{position:absolute;inset:0}.fbv iframe{display:block;width:100%;height:100%;border:0}
