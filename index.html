@@ -6,7 +6,7 @@
 <meta property="og:url" content="https://cheakongyou.github.io/">
 <meta property="og:title" content="Chea Kongyou portfolio">
 <meta property="og:description" content="វីដេអូដែលធ្វើឲ្យគេឈប់អូស ហើយចង់មើលបន្ត។ ធ្វើជូនពីគំនិត ស្គ្រីប កាត់ត រហូតដល់ Thumbnail។">
-<meta property="og:image" content="https://cheakongyou.github.io/img/og-grid.jpg">
+<meta property="og:image" content="https://cheakongyou.github.io/img/og-button.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,8 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 .row p{font-size:clamp(17px,1.6vw,22px);color:#fff;line-height:1.65}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 28px;border-radius:99px;background:#f9b71e;color:#1b1512;font-weight:700;font-size:18px}
 .btn svg{width:20px;height:20px}
+.hero .btn{min-height:88px;padding:10px 34px;gap:18px;border-radius:16px;font-size:30px}.hero .btn svg{width:32px;height:32px}.hero .btn .dn{width:28px;height:28px}
+.hero .btn .dn{transition:transform .2s}.hero .btn:hover .dn{transform:translateY(5px)}
 
 .stage{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
 .amb{position:absolute;inset:-80px;z-index:-1;background-size:cover;background-position:center;filter:blur(60px) saturate(1.3);opacity:.75}
@@ -78,6 +80,7 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 @media(min-width:901px){.box:has(.tv){grid-template-columns:minmax(clamp(235px,22vw,300px),1fr) auto minmax(0,.6fr)}}
 @media(max-width:900px){
  .wall{width:1040px}
+ .hero .btn{width:100%;min-height:72px;font-size:26px;padding:8px 24px}.hero .btn .dn{margin-left:auto}
  .box{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:28px}.cats,.info,.show,.side{grid-area:auto}.info{min-height:0;margin:0;padding:0;border:0}.info .who{display:block}.info h2{font-size:28px}.show .tvw{width:100%;margin-bottom:56px}
  .show{--h:min(640px,172vw,calc(100svh - 90px))}.show:has(.tv){height:auto;padding:12px}
  .tabs button{min-height:44px;font-size:24px;line-height:44px}.tabs span{line-height:32px}
@@ -91,7 +94,7 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 <header class="hero">
  <div class="wall" id="wall" aria-hidden="true"></div><div class="shade"></div>
  <div class="cap"><h1>Chea Kongyou</h1>
-  <div class="row"><p><b><span class="p">វីដេអូដែលធ្វើឲ្យគេឈប់អូស</span> <span class="p">ហើយចង់មើលបន្ត។</span></b><br><span class="p">ខ្ញុំធ្វើជូនពីគំនិត ស្គ្រីប កាត់ត</span> <span class="p">រហូតដល់ Thumbnail។</span></p><a class="btn" href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2.5" y="2" width="8.5" height="11.5" rx="2"/><rect x="13" y="2" width="8.5" height="7" rx="2"/><rect x="2.5" y="15.5" width="8.5" height="6.5" rx="2"/><rect x="13" y="11" width="8.5" height="11" rx="2"/></g></svg>មើលស្នាដៃ</a></div></div>
+  <div class="row"><p><b><span class="p">វីដេអូដែលធ្វើឲ្យគេឈប់អូស</span> <span class="p">ហើយចង់មើលបន្ត។</span></b><br><span class="p">ខ្ញុំធ្វើជូនពីគំនិត ស្គ្រីប កាត់ត</span> <span class="p">រហូតដល់ Thumbnail។</span></p><a class="btn" href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2.5" y="2" width="8.5" height="11.5" rx="2"/><rect x="13" y="2" width="8.5" height="7" rx="2"/><rect x="2.5" y="15.5" width="8.5" height="6.5" rx="2"/><rect x="13" y="11" width="8.5" height="11" rx="2"/></g></svg>មើលស្នាដៃ<svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 </header>
 <main>
 <section class="stage" id="work"><div class="amb" id="amb"></div>
