@@ -63,23 +63,25 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
 #all{display:none}
 .pick.w{grid-template-columns:minmax(0,220px)}.pick.w img{aspect-ratio:16/9}
 
-.nums{max-width:1320px;margin:auto;padding:30px max(5vw,18px) clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.nums b{display:block;font:400 clamp(54px,11vw,158px)/1.05 Anton,sans-serif;color:#fff}
-.nums span{display:block;font-size:16px;line-height:1.6}
-.end{background:linear-gradient(115deg,#ffc933,#f7b21a 48%,#e0940c);color:#1b1512;padding:clamp(48px,7vw,96px) max(5vw,18px)}
-.end div{max-width:1192px;margin:auto}
-.end h2{color:#1b1512;font-size:clamp(28px,3.6vw,46px);line-height:1.45}
-.tels{display:flex;flex-wrap:wrap;gap:4px clamp(48px,6vw,88px);margin-top:10px}
-.end .tel{font:400 clamp(38px,4.4vw,60px)/1.3 Anton,sans-serif;letter-spacing:.01em}
-.tg{display:flex;width:fit-content;margin-top:20px;background:#1b1512;color:#fff}.tg svg{width:24px;height:24px}
-.tel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-weight:600}
-.links a{border-bottom:2px solid;padding-block:8px}
-.end .tel small{display:inline;margin:0 0 0 .15em;font:600 clamp(17px,1.6vw,21px)/1 "Kantumruy Pro",sans-serif;letter-spacing:0;white-space:nowrap}
-.end div>small{display:block;margin-top:30px;font-size:14px}
+.nums{background:#f9b71e;color:#1b1512;padding:26px max(5vw,18px)}
+.nums div{max-width:1192px;margin:auto;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:32px}
+.nums p{display:flex;align-items:center;gap:18px;color:#1b1512}
+.nums b{font:400 72px/1.15 Anton,sans-serif}
+.nums p>span{font-size:16px;line-height:1.5;font-weight:600}.nums span span{display:block}
+.end{position:relative;overflow:hidden;overflow:clip;isolation:isolate;color:#fff;padding:clamp(56px,6vw,92px) max(5vw,18px) clamp(40px,4vw,56px)}
+.end .wall{z-index:-2}.end .dim{position:absolute;inset:0;z-index:-1;background:#08080ad6}
+.two{max-width:1192px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.end h2{font-size:clamp(33px,3.7vw,53px);line-height:1.5}.end h2 .p{display:block}
+.ls a{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#ffffffd0;border-bottom:1px solid #ffffff40;padding:9px 0;transition:color .2s,border-color .2s}
+.ls b{font-size:28px;line-height:1.6;font-weight:700}.ls i{font-style:normal;font-size:16px;font-weight:600;display:flex}
+.ls svg{width:22px;height:22px;transition:transform .2s}.ls a:hover{color:#f9b71e;border-color:#f9b71e}.ls a:hover svg{transform:translate(3px,-3px)}
+.ls .on{color:#f9b71e;border-color:#f9b71e}.ls .on b{font-size:clamp(24px,2.36vw,34px);white-space:nowrap}.ls .on svg{width:34px;height:34px}
+.end small{display:block;max-width:1192px;margin:36px auto 0;font-size:14px;color:#ffffffb3}
 @media(min-width:901px){.box:has(.tv){grid-template-columns:minmax(clamp(235px,22vw,300px),1fr) auto minmax(0,.6fr)}}
 @media(max-width:900px){
  .wall{width:1040px}
+ .nums div{grid-template-columns:1fr;gap:4px}.nums b{font-size:56px;min-width:132px}
+ .two{grid-template-columns:1fr;gap:18px}.ls b{font-size:clamp(17px,5.4vw,24px)}.ls .on b{font-size:clamp(18px,5.9vw,30px);white-space:nowrap}
  .hero .btn{width:100%;min-height:72px;font-size:26px;padding:8px 24px}.hero .btn .dn{margin-left:auto}
  .box{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:28px}.cats,.info,.show,.side{grid-area:auto}.info{min-height:0;margin:0;padding:0;border:0}.info .who{display:block}.info h2{font-size:28px}.show .tvw{width:100%;margin-bottom:56px}
  .show{--h:min(640px,172vw,calc(100svh - 90px))}.show:has(.tv){height:auto;padding:12px}
@@ -88,7 +90,6 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
  #all{display:block;width:100%;min-height:50px;margin-top:16px;border:1px solid #ffffff66;border-radius:99px;background:#08080a99;color:#fff;font:600 16px/1.5 "Kantumruy Pro",sans-serif;cursor:pointer}
  .pick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pick.w{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){.nums{gap:12px}.nums span{font-size:14px}}
 [hidden]{display:none!important}
 </style></head><body>
 <header class="hero">
@@ -103,16 +104,20 @@ h1{font:400 clamp(66px,15.2vw,232px)/.98 Anton,"Kantumruy Pro",sans-serif;text-t
  <div class="info"><p class="who" id="who"></p><h2 id="tt"></h2><p id="did"></p></div>
  <div class="side"><div class="pick" id="pick"></div><button type="button" id="all" hidden></button><div class="mores" id="more"></div></div></div>
 </section>
-<section class="nums" aria-label="លទ្ធផល">
- <div><b>1.2M</b><span>views លើ reel ខ្លាំងបំផុតរបស់ client</span></div>
- <div><b>1.4M</b><span>views លើវីដេអូ uWonder ខ្លាំងបំផុត</span></div>
- <div><b>665K</b><span>likes លើ TikTok uWonder</span></div>
+<section class="nums" aria-label="លទ្ធផល"><div>
+ <p><b>1.2M</b><span>views លើ reel <span>ខ្លាំងបំផុតរបស់ client</span></span></p>
+ <p><b>1.4M</b><span>views លើវីដេអូ <span>uWonder ខ្លាំងបំផុត</span></span></p>
+ <p><b>665K</b><span>likes លើ TikTok uWonder</span></p></div>
 </section></main>
-<footer class="end" id="contact"><div><h2><span class="p">ចង់ធ្វើវីដេអូ</span><span class="p">ដែលមានគុណភាពមែនទេ?</span></h2>
- <p class="tels"><a class="tel" href="https://t.me/KungYuu" target="_blank" rel="noopener" aria-label="Telegram 061 740 704 (Cellcard)">061 740 704 <small>(Cellcard)</small></a><a class="tel" href="https://t.me/KungYuu" target="_blank" rel="noopener" aria-label="Telegram 010 470 300 (Smart)">010 470 300 <small>(Smart)</small></a></p>
- <a class="btn tg" href="https://t.me/KungYuu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18 6.4c.4-.4-.1-.6-.6-.2L6.200 13.200l-4.800-1.500c-1-.3-1-1 .2-1.500L20.500 3c.9-.3 1.600.2 1.400 1.300z" fill="currentColor"/></svg>ពិភាក្សាការងារតាម Telegram</a>
- <p class="links"><a href="mailto:cheakongyou2018@gmail.com">cheakongyou2018@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61581501269263" target="_blank" rel="noopener">Facebook uWonder</a><a href="https://www.tiktok.com/@uwonderkh" target="_blank" rel="noopener">TikTok uWonder</a></p>
- <small>លេខ views និង likes គិតត្រឹមថ្ងៃទី 22 ធ្នូ 2026។</small></div></footer>
+<footer class="end" id="contact"><div class="wall" id="wall2" aria-hidden="true"></div><div class="dim"></div>
+ <div class="two"><h2><span class="p">ចង់ធ្វើវីដេអូ</span><span class="p">ដែលមានគុណភាពមែនទេ?</span></h2>
+ <div class="ls"><a class="on" href="https://t.me/KungYuu" target="_blank" rel="noopener"><b>ពិភាក្សាការងារតាម Telegram</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3"/></svg></i></a>
+  <a href="https://t.me/KungYuu" target="_blank" rel="noopener"><b>061 740 704</b><i>Cellcard</i></a>
+  <a href="https://t.me/KungYuu" target="_blank" rel="noopener"><b>010 470 300</b><i>Smart</i></a>
+  <a href="https://www.facebook.com/profile.php?id=61581501269263" target="_blank" rel="noopener"><b>Facebook uWonder</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3"/></svg></i></a>
+  <a href="https://www.tiktok.com/@uwonderkh" target="_blank" rel="noopener"><b>TikTok uWonder</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3"/></svg></i></a>
+  <a href="mailto:cheakongyou2018@gmail.com"><b>cheakongyou2018@gmail.com</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="3"/></svg></i></a></div></div>
+ <small>លេខ views និង likes គិតត្រឹមថ្ងៃទី 22 ធ្នូ 2026។</small></footer>
 <script src="works.js?v=8"></script>
 <script>
 {
@@ -120,6 +125,7 @@ const W=n=>`img/wall/${n}.jpg`,M=n=>`img/${n}.jpg`;
 const cols=[[W('05'),W('18'),W('22')],[M('c4'),W('02'),W('27')],[W('07'),W('12'),W('25')],[M('cl21'),M('ep120'),W('17')],[W('15'),W('03'),M('e08')],[W('27'),W('11'),W('06')],[W('21'),M('ep123'),W('19')],[W('00'),W('20'),W('14')]];
 document.getElementById('wall').innerHTML=cols.map(c=>`<div class="col">${[...c,...c].map(s=>`<img src="${s}" alt="">`).join('')}</div>`).join('');
 const $=i=>document.getElementById(i);
+$('wall2').innerHTML=$('wall').innerHTML;
 const tab=c=>`<button type="button" id="cat-${c.id}" data-c="${c.id}">${c.name}<span>${c.v.length}</span></button>`;
 const mine=c=>c.id==='uw'||c.id==='story';
 $('t-client').innerHTML=CATS.filter(c=>!mine(c)).map(tab).join('');$('t-own').innerHTML=CATS.filter(mine).map(tab).join('');
